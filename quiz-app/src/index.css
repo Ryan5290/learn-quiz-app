@@ -29,12 +29,35 @@ main.quiz {
 }
 
 .question {
-    background-color: red;
-    text-align: center;
+    border: 1px solid black;
+    text-align: left;
+    margin-top: 1em;
+    color: #293264;
+    max-width: 25rem;
 }
 
 .question > p {
     margin: 0;
+    margin-bottom: 0.625em;
+    margin-left: 0.375em;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.question > button {
+    color: inherit;
+    border: 0.8px solid #4D5B9E;
+    border-radius: 8px;
+    min-width: 4rem;
+    margin: 0 0.375em 0.625em 0.375em;
+    font-size: 0.64rem;
+    font-weight: 500;
+}
+
+.question > hr {
+    margin: 0;
+    border: 0.8px solid #DBDEF0;
+    width: 25rem;
 }
 
 

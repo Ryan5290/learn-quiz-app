@@ -14,6 +14,7 @@ import {getData} from './api/getData'
 // hide show score message
 // first load inGamemenu should be true
 // key should be id from api call
+// adapt to screen size
 
 function App() {
     
@@ -72,6 +73,7 @@ function App() {
           <button>{all_answers[0]}</button>
           <button>{all_answers[2]}</button>
           <button>{all_answers[3]}</button>
+          <hr></hr>
         </article>
       )))
     }
