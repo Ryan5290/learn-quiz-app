@@ -62,23 +62,3 @@ const dummyData = [
 ]
 
 export default dummyData
-
-// import { useState, useEffect } from "react"
-// import { getItems } from "./api/items"
-
-// export default function App() {
-//     const [items, setItems] = useState([])
-
-//     useEffect(() => {
-//         async function load() {
-//             setItems(await getItems())
-//         }
-//         load()
-//     }, [])
-
-//     return (
-//         <main>
-//             {items.map(item => <p key={item.id}>{item.title}</p>)}
-//         </main>
-//     )
-// }

@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import dummyData from './dummyData'
+import { useState, useEffect } from 'react'
+import {getData} from './api/getData'
 
 
 // make a data folder for data.js (dummy) and api folder for getData (api call)
@@ -16,19 +16,35 @@ import dummyData from './dummyData'
 // change check answers button to Play again when needed
 // hide show score message
 // first load inGamemenu should be true
+// key should be id from api call
 
 function App() {
+    
   // State
-  const [questionArray, setQuestionArray] = useState(dummyData.map(question => (
-    {
-      key:question.question,
-      question:question.question,
-      correct_answer:question.correct_answer,
-      all_answers:[...question.incorrect_answers, question.correct_answer],
-      selected:0 // 0, 1, 2, or 3
-    }
-  )))
+  const [questionArray, setQuestionArray] = useState([])
   const [inGameMenu, setInGameMenu] = useState(false)
+
+  useEffect(() => {
+  let ignore = false
+
+  async function load() {
+    const data = await getData()
+    if (ignore) return
+    setQuestionArray(
+      data.map(question => ({
+        key: question.question,
+        question: question.question,
+        correct_answer: question.correct_answer,
+        all_answers: [...question.incorrect_answers, question.correct_answer],
+        selected: 0,
+      }))
+    )
+  }
+
+  load()
+  return () => { ignore = true } // if compoent unmounts before call finishes
+}, [])
+
 
   const questionEleArray = questionArray.map(({question, all_answers}) => (
     <article className='question' key={question}>
