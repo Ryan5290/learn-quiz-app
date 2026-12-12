@@ -7,6 +7,8 @@ body {
     line-height: 1.5;
     /* font-family: "Inter", system-ui, sans-serif; */
     background-color: antiquewhite;
+    padding: 3em 6em;
+    background-color: #F5F7FB;
 }
 
 img, picture, video, svg {
@@ -17,6 +19,16 @@ img, picture, video, svg {
 input, button, textarea, select {
     font: inherit;
 }
+
+/* Main content */
+main.quiz {
+    display: flex;
+    flex-direction: column;
+    margin: auto;
+}
+
+
+
 
 .sr-only {
     position: absolute;

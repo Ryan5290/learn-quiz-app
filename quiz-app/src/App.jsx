@@ -8,6 +8,7 @@ import {getData} from './api/getData'
 //    other answers
 
 // to do
+// in fetch throw 2 errors (plus 1 auto) make sure to set error message to them
 // randomize where correct answer goes in all_answers array
 // change check answers button to Play again when needed
 // hide show score message
@@ -76,11 +77,11 @@ function App() {
   }
 
   return (
-    <>
+    <main className='quiz'>
       {renderQuizContent()}
       {false ?<p>You scored 3/5 correct answers</p>: null}
       {true ?<button>Check answers</button>: <button>Play again</button>}
-    </>
+    </main>
   )
 }
 
