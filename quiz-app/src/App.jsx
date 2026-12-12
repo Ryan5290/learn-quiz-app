@@ -21,44 +21,59 @@ import {getData} from './api/getData'
 function App() {
     
   // State
-  const [questionArray, setQuestionArray] = useState([])
   const [inGameMenu, setInGameMenu] = useState(false)
+  const [questionArray, setQuestionArray] = useState([])
+  const [dataError, setDataError] = useState({error: false, message: "no error"})
 
   useEffect(() => {
   let ignore = false
 
-  async function load() {
-    const data = await getData()
-    if (ignore) return
-    setQuestionArray(
-      data.map(question => ({
-        key: question.question,
-        question: question.question,
-        correct_answer: question.correct_answer,
-        all_answers: [...question.incorrect_answers, question.correct_answer],
-        selected: 0,
-      }))
-    )
+    async function load() {
+      try {
+        const data = await getData()
+        if (ignore) return
+        setQuestionArray(
+          data.map(question => ({
+            key: question.question,
+            question: question.question,
+            correct_answer: question.correct_answer,
+            all_answers: [...question.incorrect_answers, question.correct_answer],
+            selected: 0,
+          }))
+        )
+      } catch {
+        if (ignore) return
+        setDataError({error: true, message:"Unable to fetch data"})
+      }
+    }
+
+    load()
+    return () => { ignore = true } // if compoent unmounts before call finishes
+  }, [])
+
+  function renderQuizContent() {
+    if (dataError.error) {
+      return <p>Could not load questions</p>
+    } else if (questionArray.length > 0) {
+      return (questionArray.map(({question, all_answers}) => (
+        <article className='question' key={question}>
+          <p>{question}</p>
+          <button>{all_answers[1]}</button>
+          <button>{all_answers[0]}</button>
+          <button>{all_answers[2]}</button>
+          <button>{all_answers[3]}</button>
+        </article>
+      )))
+    } else {
+      return <p>Loading questions</p>
+    }
   }
 
-  load()
-  return () => { ignore = true } // if compoent unmounts before call finishes
-}, [])
-
-
-  const questionEleArray = questionArray.map(({question, all_answers}) => (
-    <article className='question' key={question}>
-      <p>{question}</p>
-      <button>{all_answers[1]}</button>
-      <button>{all_answers[0]}</button>
-      <button>{all_answers[2]}</button>
-      <button>{all_answers[3]}</button>
-    </article>
-  ))
+  const quizContent = renderQuizContent()
 
   return (
     <>
-      {questionEleArray}
+      {quizContent}
       {false ?<p>You scored 3/5 correct answers</p>: null}
       {true ?<button>Check answers</button>: <button>Play again</button>}
     </>
