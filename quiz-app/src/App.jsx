@@ -3,6 +3,8 @@ import dummyData from './dummyData'
 
 // to do
 // randomize where correct answer goes in all_answers array
+// change check answers button to Play again when needed
+// hide show score message
 
 function App() {
   const [questionArray, setQuestionArray] = useState(dummyData.map(question => (
@@ -14,7 +16,7 @@ function App() {
       selected:0 // 0, 1, 2, or 3
     }
   )))
-  
+
   const questionEleArray = questionArray.map(({question, all_answers}) => (
     <article className='question' key={question}>
       <p>{question}</p>
@@ -28,6 +30,8 @@ function App() {
   return (
     <>
       {questionEleArray}
+      {false ?<p>You scored 3/5 correct answers</p>: null}
+      {true ?<button>Check answers</button>: <button>Play again</button>}
     </>
   )
 }
