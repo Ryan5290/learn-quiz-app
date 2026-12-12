@@ -5,8 +5,16 @@ import dummyData from './dummyData'
 // randomize where correct answer goes in all_answers array
 // change check answers button to Play again when needed
 // hide show score message
+// first load inGamemenu should be true
+
+// do css
+// in game selected answer
+// post game right answer
+//    (op) wrong answer
+//    other answers
 
 function App() {
+  // State
   const [questionArray, setQuestionArray] = useState(dummyData.map(question => (
     {
       key:question.question,
@@ -16,6 +24,7 @@ function App() {
       selected:0 // 0, 1, 2, or 3
     }
   )))
+  const [inGameMenu, setInGameMenu] = useState(false)
 
   const questionEleArray = questionArray.map(({question, all_answers}) => (
     <article className='question' key={question}>
