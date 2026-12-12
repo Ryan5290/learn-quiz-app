@@ -22,6 +22,7 @@ function App() {
     
   // State
   const [inGameMenu, setInGameMenu] = useState(false)
+  const [loadingData, setLoadingData] = useState(true)
   const [questionArray, setQuestionArray] = useState([])
   const [dataError, setDataError] = useState({error: false, message: "no error"})
 
@@ -44,6 +45,9 @@ function App() {
       } catch {
         if (ignore) return
         setDataError({error: true, message:"Unable to fetch data"})
+      } finally {
+        if (ignore) return
+        setLoadingData(false)
       }
     }
 
@@ -54,7 +58,10 @@ function App() {
   function renderQuizContent() {
     if (dataError.error) {
       return <p>Could not load questions</p>
-    } else if (questionArray.length > 0) {
+    } else if (loadingData) {
+      return <p>Loading questions</p>
+    } 
+    else {
       return (questionArray.map(({question, all_answers}) => (
         <article className='question' key={question}>
           <p>{question}</p>
@@ -64,8 +71,6 @@ function App() {
           <button>{all_answers[3]}</button>
         </article>
       )))
-    } else {
-      return <p>Loading questions</p>
     }
   }
 
