@@ -22,6 +22,7 @@ function App() {
   const [loadingData, setLoadingData] = useState(true)
   const [questionArray, setQuestionArray] = useState([])
   const [dataError, setDataError] = useState({error: false, message: "no error"})
+  const [isGameOver, setIsGameOver] = useState(false)
 
   useEffect(() => {
   let ignore = false // for cleanup callback
@@ -79,8 +80,12 @@ function App() {
   return (
     <main className='quiz'>
       {renderQuizContent()}
-      {false ?<p>You scored 3/5 correct answers</p>: null}
-      {true ?<button>Check answers</button>: <button>Play again</button>}
+      {isGameOver ? 
+        <div>
+          <p>You scored 3/5 correct answers</p>
+          <button className='btn-progress'>Play again</button>
+        </div> :
+        <button className='btn-progress'>Check answers</button>}
     </main>
   )
 }
