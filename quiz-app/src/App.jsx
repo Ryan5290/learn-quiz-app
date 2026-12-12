@@ -1,17 +1,21 @@
 import { useState } from 'react'
 import dummyData from './dummyData'
 
-// to do
-// randomize where correct answer goes in all_answers array
-// change check answers button to Play again when needed
-// hide show score message
-// first load inGamemenu should be true
+
+// make a data folder for data.js (dummy) and api folder for getData (api call)
+// right now getData just gets data.js but later fetches
 
 // do css
 // in game selected answer
 // post game right answer
 //    (op) wrong answer
 //    other answers
+
+// to do
+// randomize where correct answer goes in all_answers array
+// change check answers button to Play again when needed
+// hide show score message
+// first load inGamemenu should be true
 
 function App() {
   // State
