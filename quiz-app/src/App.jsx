@@ -1,10 +1,6 @@
 import { useState, useEffect } from 'react'
 import {getData} from './api/getData'
 
-
-// make a data folder for data.js (dummy) and api folder for getData (api call)
-// right now getData just gets data.js but later fetches
-
 // do css
 // in game selected answer
 // post game right answer
@@ -27,12 +23,12 @@ function App() {
   const [dataError, setDataError] = useState({error: false, message: "no error"})
 
   useEffect(() => {
-  let ignore = false
+  let ignore = false // for cleanup callback
 
     async function load() {
       try {
         const data = await getData()
-        if (ignore) return
+        if (ignore) return // await came back to a unmounted component
         setQuestionArray(
           data.map(question => ({
             key: question.question,
@@ -43,10 +39,10 @@ function App() {
           }))
         )
       } catch {
-        if (ignore) return
+        if (ignore) return // no need to set error if the component is gone
         setDataError({error: true, message:"Unable to fetch data"})
       } finally {
-        if (ignore) return
+        if (ignore) return // same as above
         setLoadingData(false)
       }
     }
@@ -79,11 +75,9 @@ function App() {
     }
   }
 
-  const quizContent = renderQuizContent()
-
   return (
     <>
-      {quizContent}
+      {renderQuizContent()}
       {false ?<p>You scored 3/5 correct answers</p>: null}
       {true ?<button>Check answers</button>: <button>Play again</button>}
     </>

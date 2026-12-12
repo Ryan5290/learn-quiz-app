@@ -1,9 +1,9 @@
 import dummyData from "../data/dummyData";
 
 async function getData() {
-    await delay(4000)
-    const data = dummyData
+    //await delay(4000)
     //throw new Error("Test")
+    const data = dummyData
     return data
 }
 
