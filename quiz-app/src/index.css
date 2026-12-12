@@ -5,7 +5,7 @@
 body {
     margin: 0;
     line-height: 1.5;
-    /* font-family: "Inter", system-ui, sans-serif; */
+    font-family: "Karla", sans-serif;
     background-color: antiquewhite;
     padding: 3em 6em;
     background-color: #F5F7FB;
@@ -25,9 +25,17 @@ main.quiz {
     display: flex;
     flex-direction: column;
     margin: auto;
+    align-items: center;
 }
 
+.question {
+    background-color: red;
+    text-align: center;
+}
 
+.question > p {
+    margin: 0;
+}
 
 
 .sr-only {
