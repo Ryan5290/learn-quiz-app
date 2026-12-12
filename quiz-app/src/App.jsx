@@ -57,7 +57,12 @@ function App() {
 
   function renderQuizContent() {
     if (dataError.error) {
-      return <p>Could not load questions</p>
+      return (
+        <>
+          <p>Could not load questions</p>
+          {console.error(dataError.message)}
+        </>
+      )
     } else if (loadingData) {
       return <p>Loading questions</p>
     } 
