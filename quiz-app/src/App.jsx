@@ -1,5 +1,7 @@
 import { useState } from 'react'
-import './App.css'
+import dummyData from './dummyData'
+
+console.log(dummyData)
 
 function App() {
   return (
