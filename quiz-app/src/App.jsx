@@ -1,17 +1,11 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, use } from 'react'
 import {getData} from './api/getData'
 
 import { decode } from "he"
 
 // To Do
-// check answers logic
 // Play again button logic
-
-// change check answers button to Play again when needed
-// hide show score message
-// first load inGamemenu should be true
 // adapt to screen size
-// when game is over answers can still be clicked (doing nothing)
 
 function App() {
     
@@ -21,6 +15,7 @@ function App() {
   const [questionArray, setQuestionArray] = useState([])
   const [dataError, setDataError] = useState({error: false, message: "no error"})
   const [isGameOver, setIsGameOver] = useState(false)
+  const [round, setRound] = useState(0)
 
   useEffect(() => {
   let ignore = false // for cleanup callback
@@ -50,7 +45,7 @@ function App() {
 
     load()
     return () => { ignore = true } // if compoent unmounts before call finishes
-  }, [])
+  }, [round])
 
   function shuffleAnswers(arr) {
     const shuffled = [...arr]
@@ -153,7 +148,8 @@ function App() {
   }
 
   function handlePlayAgain() {
-
+    setRound(prev => prev + 1)
+    setIsGameOver(false)
   }
 
   function renderScreen() {
@@ -171,7 +167,7 @@ function App() {
         {isGameOver ? 
             <>
             <p className='score'>You scored {getScore()}/5 correct answers</p>
-            <button className='btn-progress'>Play again</button>
+            <button className='btn-progress' onClick={handlePlayAgain}>Play again</button>
             </>
             : <button className='btn-progress' onClick={handleCheckAnswers}>Check answers</button>}
         </div>
