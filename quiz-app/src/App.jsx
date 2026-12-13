@@ -18,7 +18,7 @@ import {getData} from './api/getData'
 function App() {
     
   // State
-  const [inGameMenu, setInGameMenu] = useState(false)
+  const [inGameMenu, setInGameMenu] = useState(true)
   const [loadingData, setLoadingData] = useState(true)
   const [questionArray, setQuestionArray] = useState([])
   const [dataError, setDataError] = useState({error: false, message: "no error"})
@@ -78,18 +78,30 @@ function App() {
     }
   }
 
+  function renderScreen() {
+    return inGameMenu ? (
+      <main className='menu-screen'>
+        <section className='menu'>
+          <h1>Quizzical</h1>
+          <p>Five questions with four options</p>
+          <button className='btn-progress'>Start Quiz</button>
+        </section>
+      </main>) : 
+      (<main className='quiz'>
+        {renderQuizContent()}
+        <div className='end-items'>
+        {isGameOver ? 
+            <>
+            <p className='score'>You scored 3/5 correct answers</p>
+            <button className='btn-progress'>Play again</button>
+            </>
+            : <button className='btn-progress'>Check answers</button>}
+        </div>
+    </main>)
+  }
+
   return (
-    <main className='quiz'>
-      {renderQuizContent()}
-      <div className='end-items'>
-      {isGameOver ? 
-          <>
-          <p className='score'>You scored 3/5 correct answers</p>
-          <button className='btn-progress'>Play again</button>
-          </>
-          : <button className='btn-progress'>Check answers</button>}
-      </div>
-    </main>
+    renderScreen()
   )
 }
 
