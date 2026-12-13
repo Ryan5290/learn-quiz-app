@@ -4,11 +4,9 @@ import {getData} from './api/getData'
 import { decode } from "he"
 
 // To Do
-// logic
-// selected logic
-// check logic
+// check answers logic
+// Play again button logic
 
-// randomize where correct answer goes in all_answers array
 // change check answers button to Play again when needed
 // hide show score message
 // first load inGamemenu should be true
@@ -17,7 +15,7 @@ import { decode } from "he"
 function App() {
     
   // State
-  const [inGameMenu, setInGameMenu] = useState(false)
+  const [inGameMenu, setInGameMenu] = useState(true)
   const [loadingData, setLoadingData] = useState(true)
   const [questionArray, setQuestionArray] = useState([])
   const [dataError, setDataError] = useState({error: false, message: "no error"})
@@ -94,7 +92,6 @@ function App() {
   function handleAnswerClick(index, questionNum) {
     setQuestionArray(prev => {
       return prev.map(question => {
-        console.log(question.questionNum, questionNum)
         if (question.questionNum === questionNum) {
           return (
             {...question, selected: index}
@@ -104,10 +101,14 @@ function App() {
         }
       })
     })
-    
-    // remove selected class from all answers OF THAT QUESTION
-    // remove selected class from all answers
-    // get question at quetionnum index change selected to index
+  }
+
+  function handleNewGame() {
+      setInGameMenu(false)
+  }
+
+  function handlePlayAgain() {
+
   }
 
   function renderScreen() {
@@ -116,7 +117,7 @@ function App() {
         <section className='menu'>
           <h1>Quizzical</h1>
           <p>Five questions with four options</p>
-          <button className='btn-progress'>Start Quiz</button>
+          <button className='btn-progress' onClick={handleNewGame}>Start Quiz</button>
         </section>
       </main>) : 
       (<main className='quiz'>
