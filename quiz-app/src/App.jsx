@@ -2,8 +2,6 @@ import { useState, useEffect } from 'react'
 import {getData} from './api/getData'
 
 // To Do
-// do start menu (component?)
-// style start menu
 // fetch
 // logic
 
@@ -18,7 +16,7 @@ import {getData} from './api/getData'
 function App() {
     
   // State
-  const [inGameMenu, setInGameMenu] = useState(true)
+  const [inGameMenu, setInGameMenu] = useState(false)
   const [loadingData, setLoadingData] = useState(true)
   const [questionArray, setQuestionArray] = useState([])
   const [dataError, setDataError] = useState({error: false, message: "no error"})
