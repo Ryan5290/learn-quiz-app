@@ -31,12 +31,13 @@ function App() {
         const data = await getData()
         if (ignore) return // await came back to a unmounted component
         setQuestionArray(
-          data.map(question => ({
-            key: question.question,
+          data.map((question, index) => ({
+            key: index,
+            questionNum: index,
             question: decode(question.question),
             correct_answer: question.correct_answer,
             all_answers: [...question.incorrect_answers.map(a=> decode(a)), decode(question.correct_answer)],
-            selected: 0,
+            selected: -1,
           }))
         )
       } catch {
@@ -64,7 +65,7 @@ function App() {
       return <p>Loading questions</p>
     } 
     else {
-      return (questionArray.map(({question, all_answers, correct_answer}) => {
+      return (questionArray.map(({question, all_answers, correct_answer, questionNum, selected}) => {
         console.log(correct_answer)
         const shuffled = [...all_answers]
         const newIndex = Math.floor(Math.random() * all_answers.length)
@@ -75,15 +76,23 @@ function App() {
         return (
           <article className='question' key={question}>
             <p>{question}</p>
-            <button className=''>{shuffled[0]}</button>
-            <button>{shuffled[1]}</button>
-            <button>{shuffled[2]}</button>
-            <button>{shuffled[3]}</button>
+            <button onClick={() => handleAnswerClick(0, questionNum)} className={selected === 0 ? "selected" : ""}>{shuffled[0]}</button>
+            <button onClick={() => handleAnswerClick(1, questionNum)} className={selected === 1 ? "selected" : ""}>{shuffled[1]}</button>
+            <button onClick={() => handleAnswerClick(2, questionNum)} className={selected === 2 ? "selected" : ""}>{shuffled[2]}</button>
+            <button onClick={() => handleAnswerClick(3, questionNum)} className={selected === 3 ? "selected" : ""}>{shuffled[3]}</button>
             <hr></hr>
           </article>
         )
     }))
     }
+  }
+
+  function handleAnswerClick(index, questionNum) {
+    console.log(questionNum, index)
+    
+    // remove selected class from all answers OF THAT QUESTION
+    // remove selected class from all answers
+    // get question at quetionnum index change selected to index
   }
 
   function renderScreen() {
