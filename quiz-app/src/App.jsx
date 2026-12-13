@@ -36,7 +36,7 @@ function App() {
             questionNum: index,
             question: decode(question.question),
             correct_answer: question.correct_answer,
-            all_answers: [...question.incorrect_answers.map(a=> decode(a)), decode(question.correct_answer)],
+            all_answers: shuffleAnswers([...question.incorrect_answers.map(a=> decode(a)), decode(question.correct_answer)]),
             selected: -1,
           }))
         )
@@ -53,6 +53,15 @@ function App() {
     return () => { ignore = true } // if compoent unmounts before call finishes
   }, [])
 
+  function shuffleAnswers(arr) {
+    const shuffled = [...arr]
+    const newIndex = Math.floor(Math.random() * arr.length)
+    const temp = shuffled[3]
+    shuffled[3] = shuffled[newIndex]
+    shuffled[newIndex] = temp
+    return shuffled
+  }
+
   function renderQuizContent() {
     if (dataError.error) {
       return (
@@ -67,19 +76,14 @@ function App() {
     else {
       return (questionArray.map(({question, all_answers, correct_answer, questionNum, selected}) => {
         console.log(correct_answer)
-        const shuffled = [...all_answers]
-        const newIndex = Math.floor(Math.random() * all_answers.length)
-        const temp = shuffled[3]
-        shuffled[3] = shuffled[newIndex]
-        shuffled[newIndex] = temp
 
         return (
           <article className='question' key={question}>
             <p>{question}</p>
-            <button onClick={() => handleAnswerClick(0, questionNum)} className={selected === 0 ? "selected" : ""}>{shuffled[0]}</button>
-            <button onClick={() => handleAnswerClick(1, questionNum)} className={selected === 1 ? "selected" : ""}>{shuffled[1]}</button>
-            <button onClick={() => handleAnswerClick(2, questionNum)} className={selected === 2 ? "selected" : ""}>{shuffled[2]}</button>
-            <button onClick={() => handleAnswerClick(3, questionNum)} className={selected === 3 ? "selected" : ""}>{shuffled[3]}</button>
+            <button onClick={() => handleAnswerClick(0, questionNum)} className={selected === 0 ? "selected" : ""}>{all_answers[0]}</button>
+            <button onClick={() => handleAnswerClick(1, questionNum)} className={selected === 1 ? "selected" : ""}>{all_answers[1]}</button>
+            <button onClick={() => handleAnswerClick(2, questionNum)} className={selected === 2 ? "selected" : ""}>{all_answers[2]}</button>
+            <button onClick={() => handleAnswerClick(3, questionNum)} className={selected === 3 ? "selected" : ""}>{all_answers[3]}</button>
             <hr></hr>
           </article>
         )
@@ -88,7 +92,18 @@ function App() {
   }
 
   function handleAnswerClick(index, questionNum) {
-    console.log(questionNum, index)
+    setQuestionArray(prev => {
+      return prev.map(question => {
+        console.log(question.questionNum, questionNum)
+        if (question.questionNum === questionNum) {
+          return (
+            {...question, selected: index}
+          )
+        } else {
+          return question
+        }
+      })
+    })
     
     // remove selected class from all answers OF THAT QUESTION
     // remove selected class from all answers
