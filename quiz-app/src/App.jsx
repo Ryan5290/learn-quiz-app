@@ -4,15 +4,14 @@ import {getData} from './api/getData'
 import { decode } from "he"
 
 // To Do
-// fetch
 // logic
+// selected logic
+// check logic
 
-// in fetch throw 2 errors (plus 1 auto) make sure to set error message to them
 // randomize where correct answer goes in all_answers array
 // change check answers button to Play again when needed
 // hide show score message
 // first load inGamemenu should be true
-// key should be id from api call
 // adapt to screen size
 
 function App() {
@@ -65,16 +64,25 @@ function App() {
       return <p>Loading questions</p>
     } 
     else {
-      return (questionArray.map(({question, all_answers}) => (
-        <article className='question' key={question}>
-          <p>{question}</p>
-          <button className='selected'>{all_answers[1]}</button>
-          <button className='quiz-over'>{all_answers[0]}</button>
-          <button className='quiz-over quiz-over-correct'>{all_answers[2]}</button>
-          <button className='quiz-over quiz-over-incorrect'>{all_answers[3]}</button>
-          <hr></hr>
-        </article>
-      )))
+      return (questionArray.map(({question, all_answers, correct_answer}) => {
+        console.log(correct_answer)
+        const shuffled = [...all_answers]
+        const newIndex = Math.floor(Math.random() * all_answers.length)
+        const temp = shuffled[3]
+        shuffled[3] = shuffled[newIndex]
+        shuffled[newIndex] = temp
+
+        return (
+          <article className='question' key={question}>
+            <p>{question}</p>
+            <button className=''>{shuffled[0]}</button>
+            <button>{shuffled[1]}</button>
+            <button>{shuffled[2]}</button>
+            <button>{shuffled[3]}</button>
+            <hr></hr>
+          </article>
+        )
+    }))
     }
   }
 
