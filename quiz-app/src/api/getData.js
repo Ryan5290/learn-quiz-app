@@ -4,7 +4,7 @@ async function getData() {
     //await delay(4000)
     //throw new Error("Test")
     // const test = dummyData
-    const res = await fetch('https://opentdb.com/api.php?amount=5')
+    const res = await fetch('https://opentdb.com/api.php?amount=5&type=multiple')
     if (!res.ok) {
         throw new Error(`Request failed with status ${response.status}`)
     }

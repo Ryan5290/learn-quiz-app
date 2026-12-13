@@ -53,8 +53,6 @@ function App() {
     return () => { ignore = true } // if compoent unmounts before call finishes
   }, [])
 
-  console.log(decode(questionArray[0].question))
-
   function renderQuizContent() {
     if (dataError.error) {
       return (
