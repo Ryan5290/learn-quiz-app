@@ -11,6 +11,7 @@ import { decode } from "he"
 // hide show score message
 // first load inGamemenu should be true
 // adapt to screen size
+// when game is over answers can still be clicked (doing nothing)
 
 function App() {
     
@@ -72,39 +73,83 @@ function App() {
       return <p>Loading questions</p>
     } 
     else {
-      return (questionArray.map(({question, all_answers, correct_answer, questionNum, selected}) => {
-        console.log(correct_answer)
+      return (questionArray.map((question) => {
+        // console.log(correct_answer)
+        // console.log(renderAnswers({question, all_answers, correct_answer, questionNum, selected}))
 
         return (
-          <article className='question' key={question}>
-            <p>{question}</p>
-            <button onClick={() => handleAnswerClick(0, questionNum)} className={selected === 0 ? "selected" : ""}>{all_answers[0]}</button>
-            <button onClick={() => handleAnswerClick(1, questionNum)} className={selected === 1 ? "selected" : ""}>{all_answers[1]}</button>
-            <button onClick={() => handleAnswerClick(2, questionNum)} className={selected === 2 ? "selected" : ""}>{all_answers[2]}</button>
-            <button onClick={() => handleAnswerClick(3, questionNum)} className={selected === 3 ? "selected" : ""}>{all_answers[3]}</button>
-            <hr></hr>
-          </article>
+          renderAnswers(question)
         )
     }))
     }
   }
 
-  function handleAnswerClick(index, questionNum) {
-    setQuestionArray(prev => {
-      return prev.map(question => {
-        if (question.questionNum === questionNum) {
-          return (
-            {...question, selected: index}
-          )
-        } else {
-          return question
+  function renderAnswers(questionObj) {
+    // map(({question, all_answers, correct_answer, questionNum, selected})
+    // <article className='question' key={question}>
+    //         <p>{question}</p>
+    //         <button onClick={() => handleAnswerClick(0, questionNum)} className={selected === 0 ? "selected" : ""}>{all_answers[0]}</button>
+    //         <button onClick={() => handleAnswerClick(1, questionNum)} className={selected === 1 ? "selected" : ""}>{all_answers[1]}</button>
+    //         <button onClick={() => handleAnswerClick(2, questionNum)} className={selected === 2 ? "selected" : ""}>{all_answers[2]}</button>
+    //         <button onClick={() => handleAnswerClick(3, questionNum)} className={selected === 3 ? "selected" : ""}>{all_answers[3]}</button>
+    //         <hr></hr>
+    //       </article>
+    console.log(questionObj.correct_answer)
+    const buttonArray = []
+    for (let i = 0; i < questionObj.all_answers.length; i++) {
+      let classes = ""
+      if (!isGameOver) {
+        classes = questionObj.selected === i ? "selected" : ""
+      } else {
+        classes = classes + "quiz-over"
+        if (questionObj.all_answers[questionObj.selected] === questionObj.correct_answer) { // right
+          classes = classes + "quiz-over-correct"
+        } else { // wrong
+          classes = classes + "quiz-over-incorrect"
         }
+      }
+
+      buttonArray.push(
+        <button 
+          onClick={() => handleAnswerClick(i, questionObj.questionNum)} 
+          className={classes}
+        >
+          {questionObj.all_answers[i]}
+        </button>
+      )
+    }
+    return (
+          <article className='question' key={questionObj.question}>
+            <p>{questionObj.question}</p>
+            {buttonArray}
+            <hr></hr>
+          </article>
+    )
+  }
+
+  function handleAnswerClick(index, questionNum) {
+    if (!isGameOver) {
+      setQuestionArray(prev => {
+        return prev.map(question => {
+          if (question.questionNum === questionNum) {
+            return (
+              {...question, selected: index}
+            )
+          } else {
+            return question
+          }
+        })
       })
-    })
+    }
   }
 
   function handleNewGame() {
       setInGameMenu(false)
+  }
+
+  function handleCheckAnswers() {
+    setIsGameOver(true)
+
   }
 
   function handlePlayAgain() {
@@ -128,7 +173,7 @@ function App() {
             <p className='score'>You scored 3/5 correct answers</p>
             <button className='btn-progress'>Play again</button>
             </>
-            : <button className='btn-progress'>Check answers</button>}
+            : <button className='btn-progress' onClick={handleCheckAnswers}>Check answers</button>}
         </div>
     </main>)
   }
