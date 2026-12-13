@@ -4,7 +4,6 @@ import {getData} from './api/getData'
 import { decode } from "he"
 
 // To Do
-// Play again button logic
 // adapt to screen size
 
 function App() {

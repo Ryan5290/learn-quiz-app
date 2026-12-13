@@ -15,8 +15,8 @@ async function getData() {
         
     return data.results
     
-    const test = dummyData
-    return test
+    // const test = dummyData
+    // return test
 }
 
 async function delay(time) {
