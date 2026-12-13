@@ -70,9 +70,9 @@ function App() {
         <article className='question' key={question}>
           <p>{question}</p>
           <button className='selected'>{all_answers[1]}</button>
-          <button>{all_answers[0]}</button>
-          <button>{all_answers[2]}</button>
-          <button>{all_answers[3]}</button>
+          <button className='quiz-over'>{all_answers[0]}</button>
+          <button className='quiz-over quiz-over-correct'>{all_answers[2]}</button>
+          <button className='quiz-over quiz-over-incorrect'>{all_answers[3]}</button>
           <hr></hr>
         </article>
       )))

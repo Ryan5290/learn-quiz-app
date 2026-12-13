@@ -20,7 +20,7 @@ input, button, textarea, select {
     font: inherit;
 }
 
-/* Main content */
+/* Main game */
 main.quiz {
     display: flex;
     flex-direction: column;
@@ -81,6 +81,8 @@ main.quiz {
     padding: 0.8em 1.6em;
 }
 
+/* Quiz over  */
+
 .score {
     font-size: 0.8125rem;
     font-weight: 700;
@@ -88,6 +90,22 @@ main.quiz {
     margin: 0;
     margin-right: 2em;
 }
+
+.question > button.quiz-over {
+    opacity: 50%;
+}
+
+.question > button.quiz-over-incorrect {
+    border: none;
+    background-color: #F8BCBC;
+}
+
+.question > button.quiz-over-correct {
+    border: none;
+    background-color: #94D7A2;
+    opacity: 100%;
+}
+
 
 .sr-only {
     position: absolute;
