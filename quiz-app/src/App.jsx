@@ -69,7 +69,7 @@ function App() {
       return (questionArray.map(({question, all_answers}) => (
         <article className='question' key={question}>
           <p>{question}</p>
-          <button>{all_answers[1]}</button>
+          <button className='selected'>{all_answers[1]}</button>
           <button>{all_answers[0]}</button>
           <button>{all_answers[2]}</button>
           <button>{all_answers[3]}</button>
@@ -82,12 +82,14 @@ function App() {
   return (
     <main className='quiz'>
       {renderQuizContent()}
+      <div className='end-items'>
       {isGameOver ? 
-        <div>
+          <>
           <p>You scored 3/5 correct answers</p>
           <button className='btn-progress'>Play again</button>
-        </div> :
-        <button className='btn-progress'>Check answers</button>}
+          </>
+          : <button className='btn-progress'>Check answers</button>}
+      </div>
     </main>
   )
 }

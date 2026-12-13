@@ -29,7 +29,6 @@ main.quiz {
 }
 
 .question {
-    border: 1px solid black;
     text-align: left;
     margin-top: 1em;
     color: #293264;
@@ -49,15 +48,25 @@ main.quiz {
     border: 0.8px solid #4D5B9E;
     border-radius: 8px;
     min-width: 4rem;
-    margin: 0 0.375em 0.625em 0.375em;
+    margin: 0 0.375em 1.25em 0.375em;
     font-size: 0.64rem;
     font-weight: 500;
 }
 
+.question > button.selected {
+    border: none;
+    background-color: #D6DBF5;
+}
+
 .question > hr {
     margin: 0;
-    border: 0.8px solid #DBDEF0;
+    border: none;
+    border-top: 0.8px solid #DBDEF0;
     width: 25rem;
+}
+
+.end-items {
+    margin-top: 1.5em;
 }
 
 
