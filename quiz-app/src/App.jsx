@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react'
 import {getData} from './api/getData'
 
+import { decode } from "he"
+
 // To Do
 // fetch
 // logic
@@ -32,9 +34,9 @@ function App() {
         setQuestionArray(
           data.map(question => ({
             key: question.question,
-            question: question.question,
+            question: decode(question.question),
             correct_answer: question.correct_answer,
-            all_answers: [...question.incorrect_answers, question.correct_answer],
+            all_answers: [...question.incorrect_answers.map(a=> decode(a)), decode(question.correct_answer)],
             selected: 0,
           }))
         )
@@ -50,6 +52,8 @@ function App() {
     load()
     return () => { ignore = true } // if compoent unmounts before call finishes
   }, [])
+
+  console.log(decode(questionArray[0].question))
 
   function renderQuizContent() {
     if (dataError.error) {

@@ -84,6 +84,7 @@ main.quiz {
     margin: 0 0.375em 1.25em 0.375em;
     font-size: 0.64rem;
     font-weight: 500;
+    padding: 0.25em 0.75em;
 }
 
 .question > button.selected {
