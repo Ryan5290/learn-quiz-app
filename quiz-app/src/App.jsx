@@ -1,13 +1,12 @@
 import { useState, useEffect } from 'react'
 import {getData} from './api/getData'
 
-// do css
-// in game selected answer
-// post game right answer
-//    (op) wrong answer
-//    other answers
+// To Do
+// do start menu (component?)
+// style start menu
+// fetch
+// logic
 
-// to do
 // in fetch throw 2 errors (plus 1 auto) make sure to set error message to them
 // randomize where correct answer goes in all_answers array
 // change check answers button to Play again when needed
