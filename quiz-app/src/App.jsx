@@ -85,7 +85,7 @@ function App() {
       <div className='end-items'>
       {isGameOver ? 
           <>
-          <p>You scored 3/5 correct answers</p>
+          <p className='score'>You scored 3/5 correct answers</p>
           <button className='btn-progress'>Play again</button>
           </>
           : <button className='btn-progress'>Check answers</button>}
