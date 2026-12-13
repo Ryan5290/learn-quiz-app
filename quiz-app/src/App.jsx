@@ -85,15 +85,20 @@ function App() {
     console.log(questionObj.correct_answer)
     const buttonArray = []
     for (let i = 0; i < questionObj.all_answers.length; i++) {
-      console.log("at " + i)
       let classes = ""
       if (!isGameOver) {
         classes = questionObj.selected === i ? "selected" : ""
       } else {
-        if (questionObj.all_answers[questionObj.selected] === questionObj.correct_answer) { // right
+        const answer = questionObj.all_answers[i]
+        const isCorrect = answer === questionObj.correct_answer
+        const isPicked = i === questionObj.selected
+
+        if (isCorrect) {
           classes = "quiz-over quiz-over-correct"
-        } else { // wrong
+        } else if (isPicked) {
           classes = "quiz-over quiz-over-incorrect"
+        } else {
+          classes = "quiz-over"
         }
       }
 
@@ -141,6 +146,12 @@ function App() {
 
   }
 
+  function getScore() {
+    return questionArray.filter(q => {
+      return q.all_answers[q.selected] === q.correct_answer
+    }).length
+  }
+
   function handlePlayAgain() {
 
   }
@@ -159,7 +170,7 @@ function App() {
         <div className='end-items'>
         {isGameOver ? 
             <>
-            <p className='score'>You scored 3/5 correct answers</p>
+            <p className='score'>You scored {getScore()}/5 correct answers</p>
             <button className='btn-progress'>Play again</button>
             </>
             : <button className='btn-progress' onClick={handleCheckAnswers}>Check answers</button>}
