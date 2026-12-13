@@ -101,16 +101,17 @@ function App() {
       if (!isGameOver) {
         classes = questionObj.selected === i ? "selected" : ""
       } else {
-        classes = classes + "quiz-over"
-        if (questionObj.all_answers[questionObj.selected] === questionObj.correct_answer) { // right
-          classes = classes + "quiz-over-correct"
-        } else { // wrong
-          classes = classes + "quiz-over-incorrect"
-        }
+        classes = "quiz-over"
+        // if (questionObj.all_answers[questionObj.selected] === questionObj.correct_answer) { // right
+        //   classes = classes + " quiz-over-correct"
+        // } else { // wrong
+        //   classes = classes + " quiz-over-incorrect"
+        // }
       }
 
       buttonArray.push(
         <button 
+          key={questionObj.all_answers[i]}
           onClick={() => handleAnswerClick(i, questionObj.questionNum)} 
           className={classes}
         >
