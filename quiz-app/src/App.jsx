@@ -74,9 +74,6 @@ function App() {
     } 
     else {
       return (questionArray.map((question) => {
-        // console.log(correct_answer)
-        // console.log(renderAnswers({question, all_answers, correct_answer, questionNum, selected}))
-
         return (
           renderAnswers(question)
         )
@@ -85,28 +82,19 @@ function App() {
   }
 
   function renderAnswers(questionObj) {
-    // map(({question, all_answers, correct_answer, questionNum, selected})
-    // <article className='question' key={question}>
-    //         <p>{question}</p>
-    //         <button onClick={() => handleAnswerClick(0, questionNum)} className={selected === 0 ? "selected" : ""}>{all_answers[0]}</button>
-    //         <button onClick={() => handleAnswerClick(1, questionNum)} className={selected === 1 ? "selected" : ""}>{all_answers[1]}</button>
-    //         <button onClick={() => handleAnswerClick(2, questionNum)} className={selected === 2 ? "selected" : ""}>{all_answers[2]}</button>
-    //         <button onClick={() => handleAnswerClick(3, questionNum)} className={selected === 3 ? "selected" : ""}>{all_answers[3]}</button>
-    //         <hr></hr>
-    //       </article>
     console.log(questionObj.correct_answer)
     const buttonArray = []
     for (let i = 0; i < questionObj.all_answers.length; i++) {
+      console.log("at " + i)
       let classes = ""
       if (!isGameOver) {
         classes = questionObj.selected === i ? "selected" : ""
       } else {
-        classes = "quiz-over"
-        // if (questionObj.all_answers[questionObj.selected] === questionObj.correct_answer) { // right
-        //   classes = classes + " quiz-over-correct"
-        // } else { // wrong
-        //   classes = classes + " quiz-over-incorrect"
-        // }
+        if (questionObj.all_answers[questionObj.selected] === questionObj.correct_answer) { // right
+          classes = "quiz-over quiz-over-correct"
+        } else { // wrong
+          classes = "quiz-over quiz-over-incorrect"
+        }
       }
 
       buttonArray.push(
